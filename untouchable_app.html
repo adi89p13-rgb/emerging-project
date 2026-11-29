@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT IS UNTOUCHABLE</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 22px; color: #f4f7ff; font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(circle at 50% 35%, #17264b 0, #090d1c 42%, #03050b 100%);
+    overflow-x: hidden;
+  }
+  .app {
+    width: min(100%, 720px); text-align: center; padding: 34px 24px 28px;
+    border: 1px solid rgba(120,180,255,.25); border-radius: 26px;
+    background: rgba(9, 16, 34, .82); box-shadow: 0 20px 80px #0009, inset 0 0 35px #376bba18;
+    backdrop-filter: blur(12px);
+  }
+  .eyebrow { color: #7de7ff; letter-spacing: .34em; font-size: 11px; font-weight: 700; }
+  h1 { margin: 15px 0 8px; font-size: clamp(34px, 8vw, 66px); letter-spacing: .04em; line-height: 1.04; }
+  h1 span { color: #76eaff; text-shadow: 0 0 22px #31cfff88; }
+  .sub { color: #9eabc5; margin: 0 auto 30px; line-height: 1.6; max-width: 440px; }
+  .orb-wrap { height: 190px; display: grid; place-items: center; margin: 8px 0 24px; }
+  .orb {
+    width: 142px; height: 142px; border-radius: 50%; position: relative;
+    border: 2px solid #79eaff; box-shadow: 0 0 18px #34cfff, inset 0 0 28px #34cfff55;
+    background: radial-gradient(circle at 35% 30%, #b8f7ff, #1a7db5 22%, #07172e 68%);
+    transition: transform .5s, filter .5s;
+  }
+  .orb:before, .orb:after {
+    content: ""; position: absolute; inset: -17px; border: 1px solid #70dfff88; border-radius: 50%;
+    transform: rotateX(68deg); animation: orbit 7s linear infinite;
+  }
+  .orb:after { inset: -28px; transform: rotateY(68deg); animation-duration: 10s; border-color: #a48aff77; }
+  @keyframes orbit { to { rotate: 360deg; } }
+  .running .orb { transform: scale(1.13); filter: hue-rotate(35deg) brightness(1.35); }
+  .running .orb:before { animation-duration: 1.2s; }
+  .running .orb:after { animation-duration: 1.7s; }
+  .run-btn {
+    border: 0; border-radius: 999px; padding: 16px 42px; cursor: pointer;
+    color: #03101b; font-weight: 900; letter-spacing: .18em; font-size: 15px;
+    background: linear-gradient(110deg, #8df3ff, #8b9dff); box-shadow: 0 0 25px #55dfff66;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .run-btn:hover { transform: translateY(-3px); box-shadow: 0 0 38px #55dfffaa; }
+  .run-btn:active { transform: scale(.97); }
+  .status { min-height: 28px; margin: 20px 0 24px; color: #8cecff; font-weight: 700; letter-spacing: .08em; }
+  .tools { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .tool-btn, .upload-label {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 18px; border: 1px solid #52688e; border-radius: 12px;
+    background: #111d35; color: #dce8ff; font-weight: 700; cursor: pointer;
+  }
+  .tool-btn:hover, .upload-label:hover { background: #1a2d50; border-color: #7de7ff; }
+  input[type=file] { display: none; }
+  .file-info { margin: 15px auto 0; color: #98a8c4; font-size: 13px; overflow-wrap: anywhere; }
+  .footer { margin-top: 28px; color: #65738e; font-size: 11px; letter-spacing: .13em; }
+  @media (max-width: 480px) {
+    .app { padding: 28px 17px 23px; }
+    .tools { flex-direction: column; }
+    .tool-btn, .upload-label { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="eyebrow">SYSTEM ONLINE · EXPERIENCE THE POWER</div>
+  <h1>IT IS <span>UNTOUCHABLE</span></h1>
+  <p class="sub">One click. One experience. Press RUN and watch the system come alive.</p>
+
+  <div class="orb-wrap"><div class="orb" aria-hidden="true"></div></div>
+
+  <button class="run-btn" id="runBtn" type="button">▶ &nbsp; RUN</button>
+  <div class="status" id="status" aria-live="polite">SYSTEM STANDBY</div>
+
+  <div class="tools">
+    <label class="upload-label" for="fileUpload">＋ UPLOAD A FILE</label>
+    <input id="fileUpload" type="file">
+    <button class="tool-btn" id="resetBtn" type="button">↻ RESET</button>
+  </div>
+  <div class="file-info" id="fileInfo">No file selected</div>
+  <div class="footer">SINGLE-FILE HTML EXPERIENCE</div>
+</main>
+<script>
+  const app = document.getElementById('app');
+  const runBtn = document.getElementById('runBtn');
+  const statusText = document.getElementById('status');
+  const resetBtn = document.getElementById('resetBtn');
+  const fileUpload = document.getElementById('fileUpload');
+  const fileInfo = document.getElementById('fileInfo');
+  let running = false;
+
+  runBtn.addEventListener('click', () => {
+    running = !running;
+    app.classList.toggle('running', running);
+    statusText.textContent = running ? '⚡ IT IS UNTOUCHABLE — SYSTEM RUNNING' : 'SYSTEM STANDBY';
+    runBtn.textContent = running ? 'Ⅱ  STOP' : '▶  RUN';
+  });
+
+  resetBtn.addEventListener('click', () => {
+    running = false;
+    app.classList.remove('running');
+    statusText.textContent = 'SYSTEM STANDBY';
+    runBtn.textContent = '▶  RUN';
+    fileUpload.value = '';
+    fileInfo.textContent = 'No file selected';
+  });
+
+  fileUpload.addEventListener('change', () => {
+    const file = fileUpload.files && fileUpload.files[0];
+    if (!file) {
+      fileInfo.textContent = 'No file selected';
+      return;
+    }
+    const size = file.size < 1024 * 1024
+      ? `${(file.size / 1024).toFixed(1)} KB`
+      : `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+    fileInfo.textContent = `Selected: ${file.name} · ${size}`;
+  });
+</script>
+</body>
+</html>
